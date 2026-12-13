@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Video Downloader - Settings</title>
+  <link rel="stylesheet" href="../ui/picker.css">
+  <link rel="stylesheet" href="options.css">
+</head>
+<body class="ytdl-root">
+  <div class="op-page">
+    <header class="op-header">
+      <img src="../icons/icon48.png" alt="" class="op-logo">
+      <div>
+        <h1>Video Downloader <span class="op-tag">Local</span></h1>
+        <p class="ytdl-muted">Settings are saved automatically.</p>
+      </div>
+    </header>
+
+    <section class="op-card" id="health-card">
+      <div class="op-card-head">
+        <div>
+          <h2>Health check</h2>
+          <p class="ytdl-muted">The tools the helper uses on your PC.</p>
+        </div>
+        <div class="op-card-actions">
+          <button type="button" class="ytdl-btn ytdl-btn-small" id="health-refresh"></button>
+          <button type="button" class="ytdl-btn ytdl-btn-small ytdl-btn-accent" id="update-ytdlp"></button>
+        </div>
+      </div>
+      <div id="health-body"></div>
+      <pre class="op-output" id="update-output" hidden></pre>
+    </section>
+
+    <section class="op-card">
+      <h2>Downloads</h2>
+      <div class="op-setting">
+        <div class="op-setting-text">
+          <label for="folder">Download folder</label>
+          <p class="ytdl-muted">Leave empty to use your Downloads folder.</p>
+        </div>
+        <div class="op-inline">
+          <input type="text" class="ytdl-input" id="folder" data-setting="folder" placeholder="Downloads folder">
+          <button type="button" class="ytdl-btn" id="browse-folder">Browse</button>
+          <button type="button" class="ytdl-btn ytdl-btn-icon-only op-icon" id="open-folder" title="Open folder"></button>
+        </div>
+      </div>
+      <div class="op-setting">
+        <div class="op-setting-text">
+          <label for="template-preset">File name</label>
+          <p class="ytdl-muted">Uses <a href="https://github.com/yt-dlp/yt-dlp#output-template" target="_blank" rel="noreferrer">yt-dlp output templates</a>.</p>
+        </div>
+        <div class="op-stack">
+          <span class="ytdl-select"><select id="template-preset"></select></span>
+          <input type="text" class="ytdl-input op-mono" id="template" data-setting="template" spellcheck="false">
+          <p class="ytdl-muted op-example" id="template-example"></p>
+        </div>
+      </div>
+      <div class="op-setting">
+        <div class="op-setting-text">
+          <label for="maxConcurrent">Downloads at the same time</label>
+          <p class="ytdl-muted">Extra downloads wait in the queue.</p>
+        </div>
+        <span class="ytdl-select op-narrow"><select id="maxConcurrent" data-setting="maxConcurrent" data-type="number"></select></span>
+      </div>
+    </section>
+
+    <section class="op-card">
+      <h2>Default quality</h2>
+      <p class="ytdl-muted op-intro">What the picker selects when it opens. You can always change it before downloading.</p>
+      <div class="op-grid">
+        <label class="ytdl-field"><span class="ytdl-label">Download</span>
+          <span class="ytdl-select"><select id="defaultMode" data-setting="defaultMode"></select></span></label>
+        <label class="ytdl-field"><span class="ytdl-label">Video quality</span>
+          <span class="ytdl-select"><select id="defaultQuality" data-setting="defaultQuality"></select></span></label>
+        <label class="ytdl-field"><span class="ytdl-label">Preferred video codec</span>
+          <span class="ytdl-select"><select id="preferredCodec" data-setting="preferredCodec"></select></span></label>
+        <label class="ytdl-field"><span class="ytdl-label">Video file format</span>
+          <span class="ytdl-select"><select id="defaultContainer" data-setting="defaultContainer"></select></span></label>
+        <label class="ytdl-field"><span class="ytdl-label">Audio file format</span>
+          <span class="ytdl-select"><select id="defaultAudioFormat" data-setting="defaultAudioFormat"></select></span></label>
+        <label class="ytdl-field"><span class="ytdl-label">MP3 bitrate</span>
+          <span class="ytdl-select"><select id="defaultAudioBitrate" data-setting="defaultAudioBitrate"></select></span></label>
+      </div>
+      <div class="op-toggles">
+        <label class="ytdl-check"><input type="checkbox" data-setting="embedThumbnail"><span class="ytdl-switch"></span>
+          <span><span class="ytdl-check-label">Embed thumbnail</span><span class="ytdl-muted ytdl-check-hint">Shows as cover art in players and Explorer</span></span></label>
+        <label class="ytdl-check"><input type="checkbox" data-setting="embedMetadata"><span class="ytdl-switch"></span>
+          <span><span class="ytdl-check-label">Embed title, chapters and metadata</span></span></label>
+        <label class="ytdl-check"><input type="checkbox" data-setting="embedSubs"><span class="ytdl-switch"></span>
+          <span><span class="ytdl-check-label">Embed subtitles</span><span class="ytdl-muted ytdl-check-hint">Video downloads only</span></span></label>
+      </div>
+    </section>
+
+    <section class="op-card">
+      <h2>Appearance and behavior</h2>
+      <div class="op-setting">
+        <div class="op-setting-text"><label>Theme</label><p class="ytdl-muted">"System" follows Windows (and YouTube's own theme on YouTube pages).</p></div>
+        <div class="ytdl-segment op-theme" id="theme">
+          <button type="button" data-value="system">System</button>
+          <button type="button" data-value="light">Light</button>
+          <button type="button" data-value="dark">Dark</button>
+        </div>
+      </div>
+      <div class="op-toggles">
+        <label class="ytdl-check"><input type="checkbox" data-setting="showPageButton"><span class="ytdl-switch"></span>
+          <span><span class="ytdl-check-label">Show a Download button on YouTube pages</span><span class="ytdl-muted ytdl-check-hint">Next to Like and Share, and on Shorts</span></span></label>
+        <label class="ytdl-check"><input type="checkbox" data-setting="showHoverButton"><span class="ytdl-switch"></span>
+          <span><span class="ytdl-check-label">Show a Download button when hovering videos on other sites</span><span class="ytdl-muted ytdl-check-hint">A small pill in the top-right corner of the video</span></span></label>
+        <label class="ytdl-check"><input type="checkbox" data-setting="contextMenu"><span class="ytdl-switch"></span>
+          <span><span class="ytdl-check-label">Add "Download video" to the right-click menu</span><span class="ytdl-muted ytdl-check-hint">On pages, videos and links</span></span></label>
+        <label class="ytdl-check"><input type="checkbox" data-setting="notifications"><span class="ytdl-switch"></span>
+          <span><span class="ytdl-check-label">Notify me when a download finishes or fails</span></span></label>
+      </div>
+      <div class="op-setting op-setting-top">
+        <div class="op-setting-text">
+          <label for="excludedSites">Excluded sites</label>
+          <p class="ytdl-muted">The hover button never appears on these sites. One per line, for example <code>example.com</code>. Subdomains are included.</p>
+        </div>
+        <textarea class="ytdl-input op-textarea op-mono" id="excludedSites" data-setting="excludedSites" rows="4" spellcheck="false" placeholder="example.com"></textarea>
+      </div>
+    </section>
+
+    <section class="op-card">
+      <h2>Sites that need sign-in</h2>
+      <p class="ytdl-muted op-intro">
+        Some videos (age-restricted, members-only, private or paid content) need you to be signed in.
+        Export the cookies of the site you download from to a <code>cookies.txt</code> file
+        (for example with a "cookies.txt" browser extension while signed in) and choose it here.
+        One file can hold cookies for several sites. Keep it private: it gives access to your accounts.
+      </p>
+      <div class="op-inline">
+        <input type="text" class="ytdl-input" id="cookies" data-setting="cookies" placeholder="No cookies file">
+        <button type="button" class="ytdl-btn" id="browse-cookies">Browse</button>
+        <button type="button" class="ytdl-btn" id="clear-cookies">Clear</button>
+      </div>
+    </section>
+
+    <section class="op-card op-about">
+      <h2>About</h2>
+      <dl>
+        <dt>Extension ID</dt><dd><code id="extension-id"></code></dd>
+        <dt>Helper name</dt><dd><code>com.local.ytdl</code></dd>
+        <dt>Helper logs</dt><dd><code>%LOCALAPPDATA%\YTDownloader\host.log</code></dd>
+      </dl>
+      <p class="ytdl-muted">For personal use only. Respect creators' rights and each site's terms. DRM-protected services can't be downloaded.</p>
+    </section>
+  </div>
+
+  <div class="op-toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../ui/common.js"></script>
+  <script src="../ui/picker.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

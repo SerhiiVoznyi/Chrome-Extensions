@@ -1,0 +1,49 @@
+# OS
+.DS_Store
+Thumbs.db
+ehthumbs.db
+desktop.ini
+$RECYCLE.BIN/
+
+# Editors and IDEs
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+*~
+.cursor/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.ruff_cache/
+.pytest_cache/
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Build output and packaged extensions
+dist/
+build/
+*.zip
+*.crx
+*.pem
+
+# Logs and temp files
+*.log
+logs/
+tmp/
+temp/
+
+# Local environment
+.env
+.env.*
+cookies.txt

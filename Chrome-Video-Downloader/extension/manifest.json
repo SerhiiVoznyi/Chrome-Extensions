@@ -1,0 +1,50 @@
+{
+  "manifest_version": 3,
+  "name": "Video Downloader (Local)",
+  "short_name": "Video Downloader",
+  "version": "2.0.0",
+  "description": "Download videos and audio from YouTube and other websites in the quality you choose, using yt-dlp on your own PC.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAqxLqlcXTmBxNMae2SJKxzciEdLdazt/WJKwlNYYDeCSGw6xXZ8GelI3FqWfm2kq3u/8R4w8WxMwbPA4/T2oGgA4EKWYS/XNlgMx5L53Xi1zJTxttDYNv8fw34KK4ND9SFv5HjdXwUIIscb4CNXRG6XFjIUBL7YL/e8IE4taRheiyiVhIbQDs3qjSIRrY3joeb53uBRYpx3D+ex95s74oVRZgL+O1qA6enKfA3JApRe0WCTKZyu3KTvFr3oRFwBh4lrrS5fOwi2FW50AQC6pA2AFbW2fQDZ/Ah8/GvujTYzIbkcv/uUc6r4EKoi4Gn8jJs7n/6ME5h+wKSiofD4XlxwIDAQAB",
+  "permissions": ["nativeMessaging", "storage", "tabs", "notifications", "webRequest", "contextMenus"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Video Downloader",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "options_page": "options/options.html",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://www.youtube.com/*", "*://m.youtube.com/*"],
+      "js": ["ui/common.js", "ui/picker.js", "ui/modal.js", "content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "exclude_matches": ["*://*.youtube.com/*"],
+      "js": ["ui/common.js", "ui/picker.js", "ui/modal.js", "content-generic.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["ui/picker.css", "icons/*.png"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

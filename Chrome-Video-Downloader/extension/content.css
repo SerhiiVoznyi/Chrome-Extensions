@@ -1,0 +1,20 @@
+ytdl-download-button {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  margin-left: 8px;
+}
+
+ytdl-download-button.ytdl-host-shorts {
+  display: flex;
+  justify-content: center;
+  margin: 0 0 16px;
+}
+
+ytdl-download-button.ytdl-host-floating {
+  margin: 0;
+}
+
+ytdl-modal-root {
+  all: initial;
+}

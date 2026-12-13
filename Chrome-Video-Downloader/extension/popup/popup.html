@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Video Downloader</title>
+  <link rel="stylesheet" href="../ui/picker.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body class="ytdl-root">
+  <header class="pp-header">
+    <img class="pp-logo" src="../icons/icon32.png" alt="">
+    <div class="pp-brand">Video Downloader <span class="pp-tag">Local</span></div>
+    <button type="button" id="open-folder" class="ytdl-btn ytdl-btn-small ytdl-btn-icon-only pp-icon-btn" title="Open download folder"></button>
+    <button type="button" id="open-settings" class="ytdl-btn ytdl-btn-small ytdl-btn-icon-only pp-icon-btn" title="Settings"></button>
+  </header>
+
+  <nav class="pp-tabs" role="tablist">
+    <button type="button" role="tab" data-tab="download" class="pp-active">Download</button>
+    <button type="button" role="tab" data-tab="queue">Queue <span class="pp-count" id="queue-count" hidden></span></button>
+    <button type="button" role="tab" data-tab="history">History</button>
+  </nav>
+
+  <main class="pp-main">
+    <section class="pp-panel" id="tab-download" role="tabpanel"></section>
+
+    <section class="pp-panel" id="tab-queue" role="tabpanel" hidden>
+      <div class="pp-toolbar" id="queue-toolbar" hidden>
+        <span class="ytdl-muted" id="queue-summary"></span>
+        <button type="button" class="ytdl-btn ytdl-btn-small" id="clear-finished">Clear finished</button>
+      </div>
+      <div class="pp-list" id="queue-list"></div>
+    </section>
+
+    <section class="pp-panel" id="tab-history" role="tabpanel" hidden>
+      <div class="pp-toolbar" id="history-toolbar" hidden>
+        <input type="search" class="ytdl-input pp-search" id="history-search" placeholder="Search history">
+        <button type="button" class="ytdl-btn ytdl-btn-small" id="clear-history">Clear</button>
+      </div>
+      <div class="pp-list" id="history-list"></div>
+    </section>
+  </main>
+
+  <div class="pp-toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../ui/common.js"></script>
+  <script src="../ui/picker.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+{
+  "name": "com.local.ytdl",
+  "description": "Video Downloader (Local) helper - runs yt-dlp for the Chrome extension",
+  "path": "ytdl_host.bat",
+  "type": "stdio",
+  "allowed_origins": ["chrome-extension://djjgdjmancgjcgmopjeebfolmmangolk/"]
+}
